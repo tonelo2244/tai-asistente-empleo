@@ -891,3 +891,62 @@
   margin: 12px 0;
 }
 
+
+/* ========================================
+   CANDIDATURAS (tracker)
+   ======================================== */
+
+/* Dos campos de fecha en fila; en móvil, uno debajo de otro */
+.candidatura-fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+/* Fila con seguimiento vencido. Se repite .history-item para ganar al :hover de esa clase */
+.history-item.candidatura-vencida,
+.history-item.candidatura-vencida:hover {
+  background: var(--danger-light);
+  border-color: var(--danger);
+  border-left-width: 4px;
+}
+
+/* Texto de aviso con icono dentro de la fila */
+.candidatura-aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin: var(--spacing-sm) 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.candidatura-aviso svg {
+  flex-shrink: 0;
+  color: var(--danger);
+}
+
+/* Fila de botones de cada candidatura */
+.candidatura-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.candidatura-acciones .btn-secondary {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .candidatura-fechas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .candidatura-acciones .btn-secondary {
+    flex: 1 1 auto;
+  }
+}

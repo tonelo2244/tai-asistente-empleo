@@ -14,6 +14,7 @@ import AnalisisCVPage from './pages/AnalisisCV'
 import CompararOfertaPage from './pages/CompararOferta'
 import OptimizarLinkedInPage from './pages/OptimizarLinkedIn'
 import SimuladorEntrevistaPage from './pages/SimuladorEntrevista'
+import CandidaturasPage from './pages/Candidaturas'
 
 function RutaProtegida({ children }: { children: React.ReactNode }) {
   const { token } = useAuth()
@@ -90,6 +91,15 @@ function AppRoutes() {
         element={
           <RutaProtegida>
             <SimuladorEntrevistaPage />
+          </RutaProtegida>
+        }
+      />
+
+      <Route
+        path="/candidaturas"
+        element={
+          <RutaProtegida>
+            <CandidaturasPage />
           </RutaProtegida>
         }
       />

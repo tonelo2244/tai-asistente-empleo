@@ -134,6 +134,34 @@ export interface SimulacionEntrevista {
   fecha_creacion:  string
 }
 
+export type EstadoCandidatura =
+  | 'pendiente'
+  | 'enviada'
+  | 'en_proceso'
+  | 'entrevista'
+  | 'oferta_recibida'
+  | 'rechazada'
+  | 'sin_respuesta'
+
+export interface DatosCandidatura {
+  empresa:           string
+  puesto:            string
+  url_oferta:        string
+  ubicacion:         string
+  notas:             string
+  estado:            EstadoCandidatura
+  fecha_envio:       string | null
+  fecha_seguimiento: string | null
+}
+
+export interface Candidatura extends DatosCandidatura {
+  id:                  number
+  oferta:              number | null
+  curriculum:          number | null
+  fecha_creacion:      string
+  fecha_actualizacion: string
+}
+
 // --- Autenticación ---
 
 // Los errores de DRF llegan como { campo: ["mensaje"] } o { non_field_errors: ["mensaje"] }.
@@ -407,4 +435,62 @@ export async function obtenerHistorialEntrevistas(token: string): Promise<Simula
   })
   if (!respuesta.ok) throw new Error('Error al obtener el historial de entrevistas')
   return respuesta.json()
+}
+
+// --- Tracker de candidaturas ---
+
+// GET — devuelve todas las candidaturas del usuario
+export async function obtenerCandidaturas(token: string): Promise<Candidatura[]> {
+  const respuesta = await fetch(`${BASE_URL}/candidaturas/`, {
+    headers: { 'Authorization': `Token ${token}` }
+  })
+  if (!respuesta.ok) throw new Error('Error al obtener las candidaturas')
+  return respuesta.json()
+}
+
+// POST — crea una candidatura
+export async function crearCandidatura(token: string, datos: DatosCandidatura): Promise<Candidatura> {
+  const respuesta = await fetch(`${BASE_URL}/candidaturas/`, {
+    method:  'POST',
+    headers: {
+      'Content-Type':  'application/json',
+      'Authorization': `Token ${token}`
+    },
+    body: JSON.stringify(datos)
+  })
+  if (!respuesta.ok) {
+    const error = await respuesta.json()
+    throw new Error(extraerPrimerError(error, 'Error al crear la candidatura'))
+  }
+  return respuesta.json()
+}
+
+// PATCH — modifica solo los campos indicados (sirve para editar y para cambiar el estado)
+export async function actualizarCandidatura(
+  token: string,
+  id: number,
+  datos: Partial<DatosCandidatura>
+): Promise<Candidatura> {
+  const respuesta = await fetch(`${BASE_URL}/candidaturas/${id}/`, {
+    method:  'PATCH',
+    headers: {
+      'Content-Type':  'application/json',
+      'Authorization': `Token ${token}`
+    },
+    body: JSON.stringify(datos)
+  })
+  if (!respuesta.ok) {
+    const error = await respuesta.json()
+    throw new Error(extraerPrimerError(error, 'Error al actualizar la candidatura'))
+  }
+  return respuesta.json()
+}
+
+// DELETE — borra una candidatura (el backend responde 204 sin cuerpo)
+export async function eliminarCandidatura(token: string, id: number): Promise<void> {
+  const respuesta = await fetch(`${BASE_URL}/candidaturas/${id}/`, {
+    method:  'DELETE',
+    headers: { 'Authorization': `Token ${token}` }
+  })
+  if (!respuesta.ok) throw new Error('Error al borrar la candidatura')
 }

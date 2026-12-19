@@ -14,6 +14,7 @@ import {
   Briefcase,
   IdCard,
   MessageSquare,
+  ClipboardList,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { ping } from '../services/api'
@@ -100,6 +101,21 @@ function Dashboard() {
         </section>
 
         <section className="dashboard-cards">
+          <Link to="/candidaturas" className="card">
+            <div className="card-icon">
+              <ClipboardList size={22} />
+            </div>
+            <div className="card-content">
+              <h3>Mis candidaturas</h3>
+              <p>
+                Anota a qué empleos te has presentado y no pierdas ningún seguimiento.
+              </p>
+            </div>
+            <span className="card-link">
+              Ver candidaturas <ArrowRight size={14} />
+            </span>
+          </Link>
+
           <Link to="/perfil" className="card">
             <div className="card-icon">
               <FileText size={22} />
