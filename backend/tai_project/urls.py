@@ -8,6 +8,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/ping/', ping),
     path('api/usuarios/', include('usuarios.urls')),
+    path('api/candidaturas/', include('candidaturas.urls')),
 ]
 
 if settings.DEBUG:
