@@ -64,3 +64,7 @@ Solo se implementa lo que ayude a enviar mejores candidaturas o a rendir mejor e
 ## Estilo de respuesta
 
 En español. Directo, sin relleno. Comandos listos para copiar y pegar.
+
+## Ahorro de contexto
+- No leas archivos completos de más de 300 líneas (usuarios/tests.py, usuarios/views.py): usa grep o lee solo el rango necesario.
+- No leas frontend/node_modules, dist ni la carpeta media/.
