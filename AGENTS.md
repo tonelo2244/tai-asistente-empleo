@@ -13,7 +13,7 @@ Se está adaptando para que su dueño (Toni, desarrollador junior) encuentre su 
 
 ## Comandos
 
-- Tests backend (desde backend/): python3 manage.py test → hoy hay 171 tests y todos deben pasar.
+- Tests backend (desde backend/): OPENAI_API_KEY= venv/bin/python manage.py test → hoy hay 171 tests y todos deben pasar.
 - Frontend (desde frontend/): npm run build y npm run lint
 
 ## Arquitectura actual (verificada en el código)
